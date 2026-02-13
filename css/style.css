@@ -1,0 +1,149 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: auto;   
+  background: #331707;
+  color: #ffe9d9;
+  font-family: serif;
+}
+
+/* Sections */
+
+section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sticky {
+  background: #331707;
+}
+
+.about {
+  background: #cdb9ab;
+  color: #331707;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* LOGO */
+
+.logo {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 24px;
+  z-index: 10;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+.block {
+  width: 35px;
+  height: 35px;
+  background: #ffe9d9;
+}
+
+.block-1 {
+  transform: rotate(42deg);
+  transform-origin: bottom right;
+}
+
+.block-5 {
+  transform: rotate(-42deg);
+  transform-origin: bottom left;
+}
+
+/* TEXT */
+
+.header-1,
+.header-2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  text-align: center;
+}
+
+.header-1 h1 {
+  font-size: 3.5rem;
+  font-weight: 400;
+}
+
+.header-2 {
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 42%;
+  text-align: center;
+  color: #ffe9d9;
+  opacity: 0;
+  filter: blur(10px);
+  z-index: 5;
+}
+
+
+.header-2 h2 {
+  font-size: 2.4rem;
+  font-weight: 500;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.header-2 p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #e7d7c7;
+}
+
+
+/* CUBES */
+
+.cubes {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  perspective: 10000px;
+  transform-style: preserve-3d;
+  opacity: 0;
+}
+
+.cube {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  backface-visibility: hidden;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.front  { transform: translateZ(75px); }
+.back   { transform: translateZ(-75px) rotateY(180deg); }
+.right  { transform: translateX(75px) rotateY(90deg); }
+.left   { transform: translateX(-75px) rotateY(-90deg); }
+.top    { transform: translateY(-75px) rotateX(90deg); }
+.bottom { transform: translateY(75px) rotateX(-90deg); }
